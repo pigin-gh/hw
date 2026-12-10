@@ -7795,24 +7795,12 @@ a.anchor-link {
 </style>
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bd801a04">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85-%D0%B3%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%B7-%D0%BD%D0%B0-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85-%D0%BE-%D0%B7%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%B0%D1%85">Проверка статистических гипотез на данных о зарплатах<a class="anchor-link" href="#%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85-%D0%B3%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%B7-%D0%BD%D0%B0-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85-%D0%BE-%D0%B7%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%B0%D1%85">¶</a></h1><p><strong>Данные:</strong> <code>Salary Data.csv</code> — 375 строк о сотрудниках: возраст, пол, образование, должность, стаж и годовая зарплата.</p>
-<p><strong>Что делаю:</strong> две проверки гипотез.</p>
-<ol>
-<li>Отличается ли зарплата у бакалавров и магистров? (ожидаю, что H₀ будет отвергнута)</li>
-<li>Отличается ли зарплата у мужчин и женщин? (ожидаю, что H₀ не будет отвергнута)</li>
-</ol>
-<p>Уровень значимости в обеих проверках: <strong>α = 0,05</strong>.</p>
-</div>
-</div>
-</div>
-</div>
+<main># Проверка статистических гипотез на данных о зарплатах
+
+1. Отличается ли зарплата у бакалавров и магистров? (ожидаю что H₀ будет отвергнута)
+2. Отличается ли зарплата у мужчин и женщин? (ожидаю что H₀ не будет отвергнута)
+
+α = 0,05
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=81a639d8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7823,122 +7811,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=99aaf16b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+</div>import pandas as pd
+import matplotlib.pyplot as plt
+from scipy import stats
 
-<span class="n">ALPHA</span> <span class="o">=</span> <span class="mf">0.05</span>
+ALPHA = 0.05
 
-<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">'data/salary_data.csv'</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'Размер таблицы:'</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Размер таблицы: (375, 6)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[1]:</div>
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-<thead>
-<tr style="text-align: right;">
-<th></th>
-<th>Age</th>
-<th>Gender</th>
-<th>Education Level</th>
-<th>Job Title</th>
-<th>Years of Experience</th>
-<th>Salary</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>0</th>
-<td>32.0</td>
-<td>Male</td>
-<td>Bachelor's</td>
-<td>Software Engineer</td>
-<td>5.0</td>
-<td>90000.0</td>
-</tr>
-<tr>
-<th>1</th>
-<td>28.0</td>
-<td>Female</td>
-<td>Master's</td>
-<td>Data Analyst</td>
-<td>3.0</td>
-<td>65000.0</td>
-</tr>
-<tr>
-<th>2</th>
-<td>45.0</td>
-<td>Male</td>
-<td>PhD</td>
-<td>Senior Manager</td>
-<td>15.0</td>
-<td>150000.0</td>
-</tr>
-<tr>
-<th>3</th>
-<td>36.0</td>
-<td>Female</td>
-<td>Bachelor's</td>
-<td>Sales Associate</td>
-<td>7.0</td>
-<td>60000.0</td>
-</tr>
-<tr>
-<th>4</th>
-<td>52.0</td>
-<td>Male</td>
-<td>Master's</td>
-<td>Director</td>
-<td>20.0</td>
-<td>200000.0</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b08dab03">
+df = pd.read_csv('data/salary_data.csv')
+print('Размер таблицы:', df.shape)
+df.head()<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b08dab03">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7946,8 +7827,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Смотрим на пропуски и подозрительные значения</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'Пропуски по столбцам:'</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'Пропуски по столбцам:'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Описательные статистики:'</span><span class="p">)</span>
@@ -7965,15 +7845,15 @@ a.anchor-link {
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Пропуски по столбцам:
-Age                    2
-Gender                 2
-Education Level        2
-Job Title              2
-Years of Experience    2
-Salary                 2
-dtype: int64
-
-Описательные статистики:
+,Age                    2
+,Gender                 2
+,Education Level        2
+,Job Title              2
+,Years of Experience    2
+,Salary                 2
+,dtype: int64
+,
+,Описательные статистики:
 </pre>
 </div>
 </div>
@@ -8066,11 +7946,10 @@ dtype: int64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Что видно:</p>
 <ul>
-<li>есть 2 полностью пустые строки — их удаляю;</li>
-<li>минимальная зарплата 350 — это явная ошибка ввода (у такой же должности в других строках 35 000), эту строку тоже удаляю;</li>
-<li>в данных много строк-дублей (одинаковые по всем столбцам). Чтобы один и тот же человек не учитывался несколько раз, дубли удаляю.</li>
+<li>есть 2 пустые строки</li>
+<li>минимальная зарплата 350 ошибка</li>
+<li>дубли удаляем</li>
 </ul>
 </div>
 </div>
@@ -8083,8 +7962,8 @@ dtype: int64
 <div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>                 <span class="c1"># пустые строки</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'Salary'</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">1000</span><span class="p">])</span>   <span class="c1"># строка с ошибкой</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>                 <span class="c1"># пустые </span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'Salary'</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">1000</span><span class="p">])</span>   <span class="c1"># та с ошибкой </span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'Salary'</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">1000</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Дублей:'</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
@@ -8102,12 +7981,12 @@ dtype: int64
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>      Age Gender Education Level                           Job Title  \
-259  29.0   Male      Bachelor's  Junior Business Operations Analyst   
-
-     Years of Experience  Salary  
-259                  1.5   350.0  
-Дублей: 49
-Осталось строк: 323
+,259  29.0   Male      Bachelor's  Junior Business Operations Analyst   
+,
+,     Years of Experience  Salary  
+,259                  1.5   350.0  
+,Дублей: 49
+,Осталось строк: 323
 </pre>
 </div>
 </div>
@@ -8137,15 +8016,15 @@ dtype: int64
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Gender
-Male      169
-Female    154
-Name: count, dtype: int64
-
-Education Level
-Bachelor's    190
-Master's       91
-PhD            42
-Name: count, dtype: int64
+,Male      169
+,Female    154
+,Name: count, dtype: int64
+,
+,Education Level
+,Bachelor's    190
+,Master's       91
+,PhD            42
+,Name: count, dtype: int64
 </pre>
 </div>
 </div>
@@ -8159,12 +8038,11 @@ Name: count, dtype: int64
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h1 id="%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-1.-%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%B0-%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%80%D0%BE%D0%B2-%D0%B8-%D0%BC%D0%B0%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%BE%D0%B2">Проверка 1. Зарплата бакалавров и магистров<a class="anchor-link" href="#%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-1.-%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%B0-%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%80%D0%BE%D0%B2-%D0%B8-%D0%BC%D0%B0%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%BE%D0%B2">¶</a></h1><h2 id="1.1.-%D0%9F%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8">1.1. Постановка задачи<a class="anchor-link" href="#1.1.-%D0%9F%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8">¶</a></h2><p>Хочу узнать, влияет ли уровень образования на зарплату: получают ли магистры больше бакалавров.
-Это полезно, например, чтобы понять, «окупается» ли магистратура.</p>
-<p>Сравниваю две независимые выборки: зарплаты людей с образованием Bachelor's и Master's.</p>
+<h1 id="%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-1">Проверка 1<a class="anchor-link" href="#%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-1">¶</a></h1><p>влияет ли уровень образования на зарплату - получают ли магистры больше бакалавров</p>
+<p>две независимые выборки: зарплаты людей с образованием Bachelor's и Master's</p>
 <ul>
-<li><strong>H₀:</strong> распределения зарплат у бакалавров и магистров одинаковые (зарплаты не различаются).</li>
-<li><strong>H₁:</strong> зарплаты у бакалавров и магистров различаются.</li>
+<li><strong>H₀:</strong> распределения зарплат у бакалавров и магистров одинаковые</li>
+<li><strong>H₁:</strong> зарплаты у бакалавров и магистров различаютс</li>
 </ul>
 </div>
 </div>
@@ -8286,7 +8164,7 @@ Name: count, dtype: int64
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Бакалавры: n = 190 , средняя = 74289 , медиана = 62500.0
-Магистры:  n = 91 , средняя = 127912 , медиана = 120000.0
+,Магистры:  n = 91 , средняя = 127912 , медиана = 120000.0
 </pre>
 </div>
 </div>
@@ -8336,13 +8214,13 @@ Name: count, dtype: int64
 <div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Нормальность: тест Шапиро — Уилка</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># =тест Шапиро — Уилка</span>
 <span class="n">sh_b</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">shapiro</span><span class="p">(</span><span class="n">bachelor</span><span class="p">)</span>
 <span class="n">sh_m</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">shapiro</span><span class="p">(</span><span class="n">master</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Бакалавры: W = </span><span class="si">{</span><span class="n">sh_b</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, p-value = </span><span class="si">{</span><span class="n">sh_b</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s1">.2e</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Магистры:  W = </span><span class="si">{</span><span class="n">sh_m</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, p-value = </span><span class="si">{</span><span class="n">sh_m</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s1">.2e</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 
-<span class="c1"># Равенство дисперсий: тест Левене</span>
+<span class="c1"># тест Левене</span>
 <span class="n">lev</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">levene</span><span class="p">(</span><span class="n">bachelor</span><span class="p">,</span> <span class="n">master</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Левене: статистика = </span><span class="si">{</span><span class="n">lev</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, p-value = </span><span class="si">{</span><span class="n">lev</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 
@@ -8364,11 +8242,11 @@ Name: count, dtype: int64
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Бакалавры: W = 0.887, p-value = 8.36e-11
-Магистры:  W = 0.945, p-value = 7.54e-04
-Левене: статистика = 6.544, p-value = 0.0111
-
-Обе выборки нормальные: False
-Дисперсии равны: False
+,Магистры:  W = 0.945, p-value = 7.54e-04
+,Левене: статистика = 6.544, p-value = 0.0111
+,
+,Обе выборки нормальные: False
+,Дисперсии равны: False
 </pre>
 </div>
 </div>
@@ -8381,8 +8259,8 @@ Name: count, dtype: int64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Вывод по условиям:</strong> в обеих группах p-value теста Шапиро — Уилка меньше 0,05, значит распределения зарплат <strong>не нормальные</strong> (это видно и по гистограммам — они скошены вправо). Тест Левене тоже показывает, что дисперсии <strong>разные</strong>.</p>
-<p>Условия t-теста Стьюдента не выполняются, поэтому основной тест — <strong>критерий Манна — Уитни</strong>.</p>
+<p>в обеих группах p-value теста Шапиро — Уилка меньше 0,05, значит распределения зарплат не нормальные (Левене тоже показывает, что дисперсии разные</p>
+<p>Условия t-теста Стьюдента не выполняются, поэтому основной тест критерий Манна — Уитни</p>
 </div>
 </div>
 </div>
@@ -8424,7 +8302,7 @@ Name: count, dtype: int64
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Манн — Уитни: U = 2896.0, p-value = 1.70e-19
-t-тест Уэлча: t = -10.59, p-value = 5.32e-20
+,t-тест Уэлча: t = -10.59, p-value = 5.32e-20
 </pre>
 </div>
 </div>
@@ -8478,8 +8356,8 @@ t-тест Уэлча: t = -10.59, p-value = 5.32e-20
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>p-value намного меньше 0,05, поэтому <strong>нулевую гипотезу отвергаем</strong>. t-тест Уэлча даёт тот же результат.</p>
-<h2 id="1.7.-%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4">1.7. Итоговый вывод<a class="anchor-link" href="#1.7.-%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4">¶</a></h2><p>Зарплаты бакалавров и магистров <strong>статистически значимо различаются</strong>: у магистров зарплата заметно выше (медиана 120 000 против 62 500 у бакалавров). Такая большая разница не может быть объяснена случайностью.</p>
+<p>p-value намного меньше 0,05, поэтому нулевую гипотезу отвергаем. t-тест Уэлча даёт тот же результат.</p>
+<h2 id="1.7.-%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4">1.7. Итоговый вывод<a class="anchor-link" href="#1.7.-%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4">¶</a></h2><p>Зарплаты бакалавров и магистров статистически значимо различаются: у магистров зарплата заметно выше (медиана 120 000 против 62 500 у бакалавров). Такая большая разница не может быть объяснена случайностью.</p>
 <p>Важно: это не доказывает, что именно диплом магистра повышает зарплату, — магистры в этих данных в среднем старше и опытнее (стаж около 13 лет против 7 у бакалавров). Тест показывает только, что различие есть.</p>
 </div>
 </div>
@@ -8492,8 +8370,7 @@ t-тест Уэлча: t = -10.59, p-value = 5.32e-20
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h1 id="%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-2.-%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%B0-%D0%BC%D1%83%D0%B6%D1%87%D0%B8%D0%BD-%D0%B8-%D0%B6%D0%B5%D0%BD%D1%89%D0%B8%D0%BD">Проверка 2. Зарплата мужчин и женщин<a class="anchor-link" href="#%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-2.-%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%B0-%D0%BC%D1%83%D0%B6%D1%87%D0%B8%D0%BD-%D0%B8-%D0%B6%D0%B5%D0%BD%D1%89%D0%B8%D0%BD">¶</a></h1><h2 id="2.1.-%D0%9F%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8">2.1. Постановка задачи<a class="anchor-link" href="#2.1.-%D0%9F%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8">¶</a></h2><p>Хочу проверить, есть ли в этих данных разница в зарплатах между мужчинами и женщинами (гендерный разрыв в оплате).</p>
-<p>Сравниваю две независимые выборки: зарплаты мужчин и зарплаты женщин.</p>
+<h1 id="%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-2">Проверка 2<a class="anchor-link" href="#%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-2">¶</a></h1><p>Хесть ли в этих данных разница в зарплатах между мужчинами и женщинами (гендерный разрыв в оплате).</p>
 <ul>
 <li><strong>H₀:</strong> зарплаты мужчин и женщин не различаются.</li>
 <li><strong>H₁:</strong> зарплаты мужчин и женщин различаются.</li>
@@ -8555,7 +8432,7 @@ t-тест Уэлча: t = -10.59, p-value = 5.32e-20
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Мужчины: n = 169 , средняя = 104083 , медиана = 100000.0
-Женщины: n = 154 , средняя = 96136 , медиана = 90000.0
+,Женщины: n = 154 , средняя = 96136 , медиана = 90000.0
 </pre>
 </div>
 </div>
@@ -8631,11 +8508,11 @@ t-тест Уэлча: t = -10.59, p-value = 5.32e-20
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Мужчины: W = 0.950, p-value = 1.01e-05
-Женщины: W = 0.922, p-value = 2.06e-07
-Левене: статистика = 0.467, p-value = 0.4947
-
-Обе выборки нормальные: False
-Дисперсии равны: True
+,Женщины: W = 0.922, p-value = 2.06e-07
+,Левене: статистика = 0.467, p-value = 0.4947
+,
+,Обе выборки нормальные: False
+,Дисперсии равны: True
 </pre>
 </div>
 </div>
@@ -8648,7 +8525,7 @@ t-тест Уэлча: t = -10.59, p-value = 5.32e-20
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Вывод по условиям:</strong> тест Шапиро — Уилка показывает, что распределения зарплат <strong>не нормальные</strong> в обеих группах. Дисперсии по тесту Левене можно считать <strong>равными</strong> (p &gt; 0,05), но нормальности нет, поэтому основной тест — снова <strong>критерий Манна — Уитни</strong>.</p>
+<p>Вывод по условиям: тест Шапиро — Уилка показывает, что распределения зарплат не нормальные в обеих группах. Дисперсии по тесту Левене можно считать равными (p &gt; 0,05), но нормальности нет, поэтому основной тест — снова критерий Манна — Уитни.</p>
 </div>
 </div>
 </div>
@@ -8690,7 +8567,7 @@ t-тест Уэлча: t = -10.59, p-value = 5.32e-20
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Манн — Уитни: U = 14013.0, p-value = 0.2326
-t-тест Стьюдента: t = 1.48, p-value = 0.1409
+,t-тест Стьюдента: t = 1.48, p-value = 0.1409
 </pre>
 </div>
 </div>
@@ -8744,8 +8621,8 @@ t-тест Стьюдента: t = 1.48, p-value = 0.1409
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>p-value больше 0,05, поэтому <strong>оснований отвергнуть нулевую гипотезу нет</strong>. t-тест Стьюдента приводит к тому же выводу.</p>
-<h2 id="2.7.-%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4">2.7. Итоговый вывод<a class="anchor-link" href="#2.7.-%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4">¶</a></h2><p>Статистически значимых различий в зарплатах мужчин и женщин <strong>не обнаружено</strong>. Средняя зарплата мужчин в выборке немного выше, но эта разница настолько небольшая по сравнению с разбросом зарплат, что вполне может быть случайной.</p>
+<p>p-value больше 0,05, поэтому оснований отвергнуть нулевую гипотезу нет. t-тест Стьюдента приводит к тому же выводу.</p>
+<h2 id="2.7.-%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4">2.7. Итоговый вывод<a class="anchor-link" href="#2.7.-%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4">¶</a></h2><p>Статистически значимых различий в зарплатах мужчин и женщин не обнаружено. Средняя зарплата мужчин в выборке немного выше, но эта разница настолько небольшая по сравнению с разбросом зарплат, что вполне может быть случайной.</p>
 <p>Это не значит, что зарплаты точно одинаковые, — это значит, что на этих данных доказать разницу нельзя.</p>
 <hr/>
 <h1 id="%D0%9E%D0%B1%D1%89%D0%B8%D0%B9-%D0%B8%D1%82%D0%BE%D0%B3">Общий итог<a class="anchor-link" href="#%D0%9E%D0%B1%D1%89%D0%B8%D0%B9-%D0%B8%D1%82%D0%BE%D0%B3">¶</a></h1><table>
