@@ -8200,48 +8200,157 @@ Name: count, dtype: int64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.3.-%D0%92%D1%8B%D0%B6%D0%B8%D0%BC%D0%BA%D0%B0-%D0%B8%D0%B7-%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B8-(%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-scipy.stats)">1.3. Выжимка из документации (модуль <code>scipy.stats</code>)<a class="anchor-link" href="#1.3.-%D0%92%D1%8B%D0%B6%D0%B8%D0%BC%D0%BA%D0%B0-%D0%B8%D0%B7-%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B8-(%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-scipy.stats)">¶</a></h2><table>
+<h2 id="1.3.-%D0%92%D1%8B%D0%B6%D0%B8%D0%BC%D0%BA%D0%B0-%D0%B8%D0%B7-%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B8">1.3. Выжимка из документации<a class="anchor-link" href="#1.3.-%D0%92%D1%8B%D0%B6%D0%B8%D0%BC%D0%BA%D0%B0-%D0%B8%D0%B7-%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B8">¶</a></h2><p>Версии: scipy 1.18, pandas 3.1, matplotlib 3.11.</p>
+<h3 id="%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-scipy.stats-%E2%80%94-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5-%D1%82%D0%B5%D1%81%D1%82%D1%8B">Модуль <code>scipy.stats</code> — статистические тесты<a class="anchor-link" href="#%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-scipy.stats-%E2%80%94-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5-%D1%82%D0%B5%D1%81%D1%82%D1%8B">¶</a></h3><p><strong><code>stats.shapiro(x)</code></strong> — тест Шапиро — Уилка на нормальность.</p>
+<ul>
+<li><strong>Вход:</strong> <code>x</code> — одна выборка чисел (список, массив или столбец pandas).</li>
+<li><strong>Выход:</strong> объект <code>ShapiroResult</code>:<ul>
+<li><code>.statistic</code> — W, от 0 до 1; чем ближе к 1, тем больше данные похожи на нормальное распределение;</li>
+<li><code>.pvalue</code> — p-value.</li>
+</ul>
+</li>
+<li><strong>Принцип:</strong> значения сортируются и сравниваются с тем, какими они были бы в нормальном распределении.</li>
+<li><strong>Как читать:</strong> H₀ — распределение нормальное; p &lt; 0,05 → распределение <strong>не</strong> нормальное.</li>
+</ul>
+<p><strong><code>stats.levene(a, b, center='median')</code></strong> — тест Левене на равенство дисперсий.</p>
+<ul>
+<li><strong>Вход:</strong> две или больше выборок через запятую; <code>center</code> — от чего считать отклонения: <code>'median'</code> (по умолчанию), <code>'mean'</code> или <code>'trimmed'</code>.</li>
+<li><strong>Выход:</strong> объект <code>LeveneResult</code> с полями <code>.statistic</code> и <code>.pvalue</code>.</li>
+<li><strong>Принцип:</strong> для каждого значения считается отклонение от центра своей группы, затем проверяется, одинаковы ли средние отклонения в группах.</li>
+<li><strong>Как читать:</strong> H₀ — дисперсии равны; p &lt; 0,05 → дисперсии <strong>разные</strong>.</li>
+</ul>
+<p><strong><code>stats.ttest_ind(a, b, equal_var=True, alternative='two-sided')</code></strong> — t-тест для двух независимых выборок.</p>
+<ul>
+<li><strong>Вход:</strong><ul>
+<li><code>a</code>, <code>b</code> — две выборки чисел;</li>
+<li><code>equal_var</code> — <code>True</code> → тест Стьюдента (дисперсии равны), <code>False</code> → тест Уэлча (дисперсии разные);</li>
+<li><code>alternative</code> — <code>'two-sided'</code> (различаются), <code>'less'</code> или <code>'greater'</code> (одна группа меньше/больше).</li>
+</ul>
+</li>
+<li><strong>Выход:</strong> объект <code>TtestResult</code>:<ul>
+<li><code>.statistic</code> — t;</li>
+<li><code>.pvalue</code> — p-value;</li>
+<li><code>.df</code> — число степеней свободы;</li>
+<li>метод <code>.confidence_interval()</code> — доверительный интервал для разности средних.</li>
+</ul>
+</li>
+<li><strong>Принцип:</strong> t = (среднее₁ − среднее₂) / стандартная ошибка разности; p-value берётся из распределения Стьюдента.</li>
+<li><strong>Как читать:</strong> H₀ — средние равны; p &lt; 0,05 → средние различаются. Знак t показывает, у какой группы среднее больше.</li>
+</ul>
+<p><strong><code>stats.mannwhitneyu(x, y, alternative='two-sided', method='auto')</code></strong> — критерий Манна — Уитни.</p>
+<ul>
+<li><strong>Вход:</strong><ul>
+<li><code>x</code>, <code>y</code> — две выборки чисел;</li>
+<li><code>alternative</code> — как в t-тесте;</li>
+<li><code>method</code> — способ расчёта p-value: <code>'auto'</code> выбирает точный расчёт, если одна из выборок не больше 8 значений и нет одинаковых значений, иначе — приближение через нормальное распределение.</li>
+</ul>
+</li>
+<li><strong>Выход:</strong> объект <code>MannwhitneyuResult</code>:<ul>
+<li><code>.statistic</code> — U для выборки <code>x</code>;</li>
+<li><code>.pvalue</code> — p-value.</li>
+</ul>
+</li>
+<li><strong>Принцип:</strong> все значения двух групп ранжируются вместе; U — число пар (значение из <code>x</code>, значение из <code>y</code>), где значение из <code>x</code> больше. Если разницы нет, U ≈ половине всех пар (n₁ · n₂ / 2).</li>
+<li><strong>Как читать:</strong> H₀ — группы не различаются; p &lt; 0,05 → различаются. Нормальность данных не нужна.</li>
+</ul>
+<p>Все тесты по умолчанию двусторонние. Результат можно разобрать так: <code>stat, p = stats.shapiro(x)</code>.</p>
+<h3 id="%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-pandas-%E2%80%94-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0-%D1%81-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B5%D0%B9">Модуль <code>pandas</code> — работа с таблицей<a class="anchor-link" href="#%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-pandas-%E2%80%94-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0-%D1%81-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B5%D0%B9">¶</a></h3><table>
 <thead>
 <tr>
-<th>Функция</th>
-<th>Что делает</th>
-<th>Как считается статистика</th>
-<th>Что возвращает</th>
-<th>Как читать</th>
+<th>Метод</th>
+<th>Вход</th>
+<th>Выход</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>stats.shapiro(x)</code></td>
-<td>тест Шапиро — Уилка на нормальность</td>
-<td>W — насколько упорядоченные значения выборки похожи на ожидаемые для нормального распределения (W близко к 1 → похоже на нормальное)</td>
-<td><code>statistic</code> (W), <code>pvalue</code></td>
-<td>p &lt; 0,05 → распределение <strong>не</strong> нормальное</td>
+<td><code>pd.read_csv(путь)</code></td>
+<td>путь к CSV-файлу</td>
+<td><code>DataFrame</code> — таблица</td>
 </tr>
 <tr>
-<td><code>stats.levene(a, b)</code></td>
-<td>тест Левене на равенство дисперсий</td>
-<td>сравнивает средние отклонения значений от центра группы (по умолчанию <code>center='median'</code>)</td>
-<td><code>statistic</code>, <code>pvalue</code></td>
-<td>p &lt; 0,05 → дисперсии <strong>разные</strong></td>
+<td><code>df.head(n=5)</code></td>
+<td>число строк</td>
+<td><code>DataFrame</code> с первыми n строками</td>
 </tr>
 <tr>
-<td><code>stats.ttest_ind(a, b, equal_var=True)</code></td>
-<td>t-тест для двух независимых выборок</td>
-<td>t = разность средних / стандартная ошибка разности; при <code>equal_var=False</code> — тест Уэлча</td>
-<td><code>statistic</code> (t), <code>pvalue</code></td>
-<td>p &lt; 0,05 → средние различаются</td>
+<td><code>df.shape</code></td>
+<td>—</td>
+<td>пара (строк, столбцов)</td>
 </tr>
 <tr>
-<td><code>stats.mannwhitneyu(a, b, alternative='two-sided')</code></td>
-<td>критерий Манна — Уитни</td>
-<td>U — сколько раз значение из первой группы больше значения из второй (через ранги)</td>
-<td><code>statistic</code> (U), <code>pvalue</code></td>
-<td>p &lt; 0,05 → группы различаются</td>
+<td><code>df.isna()</code></td>
+<td>—</td>
+<td><code>DataFrame</code> из True/False (True — пропуск)</td>
+</tr>
+<tr>
+<td><code>df.describe()</code></td>
+<td>—</td>
+<td><code>DataFrame</code> со статистиками числовых столбцов</td>
+</tr>
+<tr>
+<td><code>df.dropna()</code></td>
+<td>—</td>
+<td><code>DataFrame</code> без строк с пропусками</td>
+</tr>
+<tr>
+<td><code>df.duplicated()</code></td>
+<td>—</td>
+<td><code>Series</code> из True/False (True — повтор строки)</td>
+</tr>
+<tr>
+<td><code>df.drop_duplicates()</code></td>
+<td>—</td>
+<td><code>DataFrame</code> без повторов</td>
+</tr>
+<tr>
+<td><code>df['столбец'].value_counts()</code></td>
+<td>—</td>
+<td><code>Series</code>: значение → сколько раз встречается</td>
+</tr>
+<tr>
+<td><code>df[условие]</code></td>
+<td><code>Series</code> из True/False</td>
+<td><code>DataFrame</code> только со строками, где True</td>
+</tr>
+<tr>
+<td><code>s.mean()</code>, <code>s.median()</code></td>
+<td>—</td>
+<td>число: среднее / медиана</td>
 </tr>
 </tbody>
 </table>
-<p>По умолчанию все тесты двусторонние (проверяют «различаются», а не «больше/меньше»).</p>
+<h3 id="%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-matplotlib.pyplot-%E2%80%94-%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B8">Модуль <code>matplotlib.pyplot</code> — графики<a class="anchor-link" href="#%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-matplotlib.pyplot-%E2%80%94-%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B8">¶</a></h3><table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Вход</th>
+<th>Выход</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plt.subplots(1, 2, figsize=(11, 4))</code></td>
+<td>число строк и столбцов графиков, размер в дюймах</td>
+<td><code>fig</code> (рисунок) и <code>axes</code> (массив графиков)</td>
+</tr>
+<tr>
+<td><code>ax.hist(x, bins=20, alpha=0.6, label=...)</code></td>
+<td>данные, число интервалов, прозрачность, подпись</td>
+<td>гистограмма на графике</td>
+</tr>
+<tr>
+<td><code>ax.boxplot([x, y], tick_labels=[...])</code></td>
+<td>список выборок и подписи к ним</td>
+<td>«ящик с усами» на графике</td>
+</tr>
+<tr>
+<td><code>plt.show()</code></td>
+<td>—</td>
+<td>показывает рисунок</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
